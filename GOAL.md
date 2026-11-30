@@ -42,7 +42,9 @@ Remote 配置：`origin` = 个人 Fork，`upstream` = AmbroseX/larksnap。
 ## 四、当前状态（2026-11-30）
 
 - 上游版本：**v0.5.9**（tag `v0.5.9` → commit `26d0e51`，Release 发布于 2026-10-22）
-- 个人版本候选：`personal` @ `d9ccd0c`（上游 0.5.9 + 维护脚本，tag `personal-v0.5.9-1`）
+- 个人版本候选：tag `personal-v0.5.9-1` → commit `9b5ddd2`（上游 0.5.9 + 维护脚本与文档）；
+  `personal` 分支 tip `344ddd7`（仅周检工作流容错与文档回填，扩展代码未变）；
+  本地 `dist/` 构建于 `47e2fb8`（BUILD_INFO 记录），三者扩展代码逐字节一致
 - 核心代码修改：**零**（所有个性化均为新增文件，未改动任何上游源码）
 - 已交付：Fork 仓库、源码审查、构建（typecheck/144 测试/生产构建全过）、
   维护脚本 5 个 + 自测试、上游周检工作流、7 份维护文档
