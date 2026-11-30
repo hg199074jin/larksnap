@@ -70,11 +70,16 @@ upstream/main ──ff-only──▶ main（纯上游镜像，GitHub 上 hg19907
 
 **它不会**自动合并、自动发版、不会碰你本机的 Chrome 扩展。
 
-启用前提（一次性，GitHub 网页操作）：
+启用前提（GitHub 网页操作）：
 
-1. Fork 仓库 Settings → Actions → General → 允许运行 Actions
-2. Fork 仓库 Settings → General → Default branch 设为 `personal`
-   （定时工作流只在默认分支运行；不影响 main 的纯镜像属性）
+1. ~~Fork 仓库 Settings → Actions → General → 允许运行 Actions~~（Fork 默认关闭，需用户操作）
+2. ~~Fork 仓库 Settings → General → Issues 启用~~（**已于 2026-11-30 启用**，
+   否则通知 issue 创建失败；已配置 continue-on-error，通知失败不影响周检本体）
+3. Fork 仓库 Settings → General → Default branch 设为 `personal`
+   （定时工作流只在默认分支运行；不影响 main 的纯镜像属性——**待用户操作**）
+
+> 通知方式：有新版本时自动创建/更新带 `upstream-check` 标签的 issue
+> （已有未关闭的同主题 issue 则改为评论，避免每周刷屏）。
 
 ## 五、版本记录规范
 

@@ -82,6 +82,7 @@ jobs:
 
       - name: 上游有新版本时创建/更新通知 issue
         if: steps.diff.outputs.has_update == 'true'
+        continue-on-error: true # 通知失败不影响周检本体（此时可在 Actions 日志里看到手动提示）
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UP_VER: ${{ steps.diff.outputs.upstream_version }}
