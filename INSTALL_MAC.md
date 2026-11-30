@@ -66,13 +66,22 @@ cd /Volumes/ORICO/Projects/larksnap
 是否残留外链（外链 = 断网裂图）、zip 完整性。
 退出码 `0` = 全部通过；`1` = 有问题（报告里逐条列出）。
 
-## 六、不安装的部件（有意为之）
+## 六、CLI 自动导出（可选，批量验收用）
 
-- **CLI / Daemon / larksnap-fetch 技能**：文档导出核心功能不依赖它们
-  （源码审查已证实：bridge/skills 是消费者不是依赖者）。
-  不装 = 不占常驻内存、不改 ZCode 全局配置。
-  将来若要在 Claude Code 里贴链接直接下载，再按上游 README 安装不迟。
-- **yt-dlp / ffmpeg**：仅下载 B 站/抖音视频需要，本场景不需要。
+上游自带 CLI（`skills/larksnap-fetch/scripts/fetch.mjs`，零外部依赖），
+但它**不是独立下载器**：命令把任务交给本机 daemon（只绑 127.0.0.1:19925），
+Chrome 里的扩展作为 WebSocket 客户端接单并真正执行导出。
+
+- 前提：扩展已按第二节加载、Chrome 已登录飞书（daemon 由 CLI 按需临时拉起，
+  空闲 30 分钟自退；**不注册 LaunchAgent，不改 ZCode 全局配置**）
+- 单篇：`node skills/larksnap-fetch/scripts/fetch.mjs <飞书链接> <输出目录> --format md`
+- 批量验收：`./scripts/run-acceptance.sh`（读本机 `.local/test-docs.md` 的授权样本，
+  逐篇导出到 `.local/exports/<文档标题>/` 并逐篇跑 `verify-export.sh`；
+  日志与汇总也在 `.local/`，不进 GitHub）
+- 退出码含义：0 成功 / 1 失败 / 2 参数错 / 3 需登录 / 4 需授权域名 / 5 桥接未就绪
+
+**不安装的部件**：yt-dlp / ffmpeg（仅视频下载需要，本场景不需要）。
+未运行上游 `install.sh`，因此没有注册任何常驻服务；CLI 用到时 daemon 才临时启动。
 
 ## 七、常见问题
 
