@@ -109,7 +109,7 @@ img_kind() {
 	89504e470d0a1a0a*) echo "png" ;;
 	ffd8ff*) echo "jpeg" ;;
 	474946383761* | 474946383961*) echo "gif" ;;
-	52494646*57456250*) echo "webp" ;;
+	52494646*57454250*) echo "webp" ;;
 	424d*) echo "bmp" ;;
 	*)
 		if head -c 512 "$f" 2>/dev/null | grep -qi '<svg\|<?xml'; then

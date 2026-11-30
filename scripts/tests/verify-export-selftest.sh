@@ -64,12 +64,19 @@ gen_gif() {
 	printf 'GIF89a\x10\x00\x10\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00!\xf9\x04\x00\x00\x00\x00\x00,\x00\x00\x00\x00\x10\x00\x10\x00\x00\x02\x08\x84\x8f\xa9\xcb\xed\x0f\xa3\x9c\xb4\xdc\x11\x00;' >"$path"
 }
 
+# WebP：RIFF + 尺寸 + WEBP 标记（实测飞书导出会产生此格式，回归用例）
+gen_webp() {
+	local path="$1"
+	printf 'RIFF\x1e\x00\x00\x00WEBPVP8 \x12\x00\x00\x00\x00\x00\x00\x00\x00\x00' >"$path"
+}
+
 echo "==> 用例 1：完整导出应通过"
 
 GOOD="$TMP/good"
 mkdir -p "$GOOD/images"
 gen_png "$GOOD/images/aaa111.png" 800 600
 gen_gif "$GOOD/images/bbb222.gif"
+gen_webp "$GOOD/images/ccc333.webp"
 cat >"$GOOD/doc.md" <<'MD'
 # 测试文档
 
@@ -78,6 +85,8 @@ cat >"$GOOD/doc.md" <<'MD'
 ![图1](images/aaa111.png)
 
 ![图2](images/bbb222.gif)
+
+![图3](images/ccc333.webp)
 MD
 
 set +e
