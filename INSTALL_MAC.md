@@ -19,18 +19,22 @@ cd /Volumes/ORICO/Projects/larksnap
 1. 打开 Chrome，地址栏输入 `chrome://extensions` 回车
 2. 打开右上角的「**开发者模式**」开关
 3. 点左上角「**加载已解压的扩展程序**」
-4. 在文件选择框里选择：
+4. 在文件选择框里选择（这是实际安装目录，按「插件名-日期」约定）：
 
    ```
-   /Volumes/ORICO/Projects/larksnap/dist
+   /Users/sandro/Documents/chrome-ext/larksnap-2026.11.30
    ```
 
-   （提示：选择框按 `Cmd+Shift+G` 可以直接粘路径）
+   （提示：选择框按 `Cmd+Shift+G` 可以直接粘路径；Finder 里显示为
+   「文稿/chrome-ext/larksnap-2026.11.30」）
+   该目录由构建产物 `dist/` 复制而来，校验过 md5 与 manifest 版本 0.5.9。
+   上游源码改动后重新构建，再复制到新日期目录即可，旧目录保留可回滚。
 5. 加载完成后，工具栏出现 LarkSnap 图标；建议点浏览器工具栏拼图图标
    → 图钉固定，方便日常使用
 
-**保留飞书游侠**：本扩展与飞书游侠互不影响，可同时存在；
-不想用时在 `chrome://extensions` 里点「移除」即可，随时可重新加载。
+**保留飞书游侠**：同目录 `~/Documents/chrome-ext/feishu_clipper_youxia-2026.11.4`
+是飞书游侠的解压目录。两者互不影响，可同时加载用于对照；
+不想用时在 `chrome://extensions` 里点「移除」即可，源码目录不动。
 
 ## 三、关闭匿名使用统计（装好后做一次，10 秒）
 
