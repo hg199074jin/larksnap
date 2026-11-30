@@ -72,11 +72,16 @@ upstream/main ──ff-only──▶ main（纯上游镜像，GitHub 上 hg19907
 
 启用前提（GitHub 网页操作）：
 
-1. ~~Fork 仓库 Settings → Actions → General → 允许运行 Actions~~（Fork 默认关闭，需用户操作）
-2. ~~Fork 仓库 Settings → General → Issues 启用~~（**已于 2026-11-30 启用**，
-   否则通知 issue 创建失败；已配置 continue-on-error，通知失败不影响周检本体）
-3. Fork 仓库 Settings → General → Default branch 设为 `personal`
-   （定时工作流只在默认分支运行；不影响 main 的纯镜像属性——**待用户操作**）
+1. Fork 仓库 Settings → Actions → General → 允许运行 Actions
+   （**2026-11-30 检查：已启用**（`actions/permissions: enabled=true`），无需操作）
+2. Fork 仓库 Settings → General → Issues 启用
+   （**已于 2026-11-30 启用**，否则通知 issue 创建失败；
+   已配置 continue-on-error，通知失败不影响周检本体）
+3. **唯一待操作项**：Fork 仓库 Settings → General → Default branch 设为 `personal`
+   （定时工作流只在默认分支运行。2026-11-30 检查：Fork 已注册工作流数为 0，
+   即周检尚未激活，原因就是默认分支仍为 `main`。
+   切换不影响 main 的纯镜像属性；上游 `release.yml` 仅由 `v*` tag 触发，
+   `personal-v*` tag 不会误触发布）
 
 > 通知方式：有新版本时自动创建/更新带 `upstream-check` 标签的 issue
 > （已有未关闭的同主题 issue 则改为评论，避免每周刷屏）。

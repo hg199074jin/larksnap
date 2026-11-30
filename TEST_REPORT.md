@@ -111,4 +111,30 @@
 
 | 日期 | 上游版本 | 上游 commit | 个人版本 | 本地修改 | 验收状态 |
 |---|---|---|---|---|---|
-| 2026-11-30 | v0.5.9 | 26d0e51 | personal-v0.5.9-1（候选，tag→9b5ddd2；dist 构建于 47e2fb8） | 维护脚本+文档（零核心修改） | 自动化 PASS / 真实文档 NOT TESTED |
+| 2026-11-30 | v0.5.9 | 26d0e51 | personal-v0.5.9-1（候选，tag→最终 tip；dist 由最终 tip 构建） | 维护脚本+文档（零核心修改） | 自动化 PASS / 真实文档 NOT TESTED |
+
+## 八、独立验收结论（2026-11-30，独立 Reviewer 只读验收）
+
+| # | 验收项 | 结论 |
+|---|---|---|
+| 1 | GitHub Fork 正确建立 | **PASS**（isFork=true，parent=AmbroseX/larksnap） |
+| 2 | origin/upstream 配置正确 | **PASS** |
+| 3 | main 保持纯上游镜像 | **PASS**（main=origin/main=upstream/main=26d0e51，`git log upstream/main..main` 为空） |
+| 4 | 原版可成功构建 | **PASS**（`git diff upstream/main -- src/ manifest.json package.json` 为空即核心代码逐字节一致；npm ci --dry-run 干净；测试数经独立清点复算吻合） |
+| 5 | 图片完整清晰保存到本地 | **BLOCKED**（需真实文档实测；机制证据链已核） |
+| 6 | Markdown 断网可读 | **BLOCKED**（需真实文档实测；默认 download 模式 + 相对路径机制已核） |
+| 7 | 与飞书游侠对比 | **BLOCKED**（未实测；且飞书游侠当前未安装） |
+| 8 | 无静默下载失败 | **PASS**（失败有 warn/降级/警告文案/warnings 字段；未经真实文档验证） |
+| 9 | 无不必要源码修改 | **PASS**（相对上游仅 14 个纯新增文件，零删除零改动） |
+| 10 | 上游同步机制可执行 | **PASS**（护栏逐条核实；无 force push；shellcheck/shfmt 零告警） |
+| 11 | 更新及回滚演练 | **PASS**（--list/--status 实测；--to 全流程演练与记录一致；自测试 12/12 复跑通过） |
+| 12 | 无凭证泄露及隐私风险 | **PASS**（敏感模式扫描仅命中占位符；.gitignore 排除 dist/；遥测开关路径已核） |
+
+Reviewer 提出问题及处置：
+
+1. tag 指向错位（personal-v0.5.9-1 原指向 9b5ddd2，与报告/回填 commit 不一致）
+   → **已处置**：tip 稳定后将 tag 重指向最终 tip 并重建 dist，使
+   tag = tip = 已构建版本（见部署记录表）
+2. UPSTREAM_SYNC.md 对 Fork Actions 归因不准 → **已修正**（Actions 实际已启用，
+   周检未激活的真正原因是默认分支仍为 main，待用户切换）
+3. 文档 commit 引用随提交老化 → **已处置**：最终 tip 稳定后统一校准并重建 dist
