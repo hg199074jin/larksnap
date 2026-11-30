@@ -50,7 +50,7 @@
 | 日期 | 演练内容 | 结果 |
 |---|---|---|
 | 2026-11-30 | `--list` / `--status` 只读命令 | PASS（无 tag 时正确提示；有 tag 后正确标注当前版本） |
-| 2026-11-30 | `--to personal-v0.5.9-1 --skip-install` 检出+重建 | 见 TEST_REPORT.md 更新 |
+| 2026-11-30 | `--to personal-v0.5.9-1` 检出 + npm ci + 重建 + 校验 | PASS：detached 检出、构建成功、版本校验 0.5.9、返回 personal 正常 |
 | — | `--previous` 多版本间回退 | 待第二个 `personal-v*` tag 产生后演练（逻辑同 `--to`，仅多一步版本定位） |
 
 > 说明：单 tag 状态下 `--previous` 无「上一个」可退，属预期行为；

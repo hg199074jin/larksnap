@@ -71,6 +71,7 @@
 | 更新脚本护栏 | `scripts/update-upstream.sh` | **PASS**：脏工作区拒绝、未知参数拒绝（exit 1） |
 | 个人构建脚本 | `scripts/build-personal.sh` | **PASS**：端到端跑通，BUILD_INFO 正确记录上游基线 0.5.9 @ 26d0e51 |
 | 回滚脚本只读命令 | `scripts/rollback.sh --list/--status` | **PASS**：正确列 tag 与当前版本 |
+| 回滚演练 | `scripts/rollback.sh --to personal-v0.5.9-1`（检出 + npm ci + 重建 + 产物校验） | **PASS**：detached HEAD 检出 tag、构建成功、manifest 版本 0.5.9 校验通过、`git checkout personal` 正常返回 |
 
 ## 五、真实文档验收（NOT TESTED）
 
