@@ -70,19 +70,24 @@ cd /Volumes/ORICO/Projects/larksnap
 是否残留外链（外链 = 断网裂图）、zip 完整性。
 退出码 `0` = 全部通过；`1` = 有问题（报告里逐条列出）。
 
-## 六、CLI 自动导出（可选，批量验收用）
+## 六、在其他对话里直接发链接下载（Skill）
 
-上游自带 CLI（`skills/larksnap-fetch/scripts/fetch.mjs`，零外部依赖），
-但它**不是独立下载器**：命令把任务交给本机 daemon（只绑 127.0.0.1:19925），
-Chrome 里的扩展作为 WebSocket 客户端接单并真正执行导出。
+已把上游自带的 `larksnap-fetch` Skill 安装到 ZCode 全局技能目录：
 
-- 前提：扩展已按第二节加载、Chrome 已登录飞书（daemon 由 CLI 按需临时拉起，
-  空闲 30 分钟自退；**不注册 LaunchAgent，不改 ZCode 全局配置**）
-- 单篇：`node skills/larksnap-fetch/scripts/fetch.mjs <飞书链接> <输出目录> --format md`
-- 批量验收：`./scripts/run-acceptance.sh`（读本机 `.local/test-docs.md` 的授权样本，
-  逐篇导出到 `.local/exports/<文档标题>/` 并逐篇跑 `verify-export.sh`；
-  日志与汇总也在 `.local/`，不进 GitHub）
-- 退出码含义：0 成功 / 1 失败 / 2 参数错 / 3 需登录 / 4 需授权域名 / 5 桥接未就绪
+```
+~/.agents/skills/larksnap-fetch -> /Volumes/ORICO/Projects/larksnap/skills/larksnap-fetch
+```
+
+采用**软链接**，不是复制：零代码修改、随上游更新自动生效。
+`.zcode` / `.claude` / `.codex` 三个视图由 `skill-sync fix` 重建，审计通过。
+
+以后在**任何对话**里直接说「把这个飞书链接下载到 ./docs」并贴上链接，
+agent 会识别意图并自动加载该 Skill，步骤与前面 CLI 相同：
+`fetch.mjs → daemon(127.0.0.1:19925) → 已加载的扩展 → 落到 <输出目录>/<文档标题>/`。
+
+前提不变：Chrome 里 LarkSnap 扩展已加载且已登录飞书（当前已满足）。
+若返回退出码 3 需登录或 4 需授权域名，按提示在 Chrome 里点一下即可。
+导出完成可跑 `verify-export.sh` 验收（见第五节）。
 
 **不安装的部件**：yt-dlp / ffmpeg（仅视频下载需要，本场景不需要）。
 未运行上游 `install.sh`，因此没有注册任何常驻服务；CLI 用到时 daemon 才临时启动。
